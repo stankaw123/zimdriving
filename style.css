@@ -1,0 +1,134 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #0275d8;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  padding: 20px;
+  max-width: 1100px; /* was 800px — give images room */
+  margin: auto;
+}
+
+button {
+  background-color: #0275d8;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background-color: #025aa5;
+}
+
+#answers li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+li button {
+  width: 100%;
+  text-align: left;
+  background-color: #e7e7e7;
+  color: #333;
+}
+
+li button.correct {
+  background-color: #5cb85c;
+  color: white;
+}
+
+li button.wrong {
+  background-color: #d9534f;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background-color: #ddd;
+  margin-top: 20px;
+}
+
+/* ---- Image + layout ---- */
+.question-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap; /* stack nicely on small screens */
+}
+
+.question-text {
+  flex: 1 1 320px; /* let text grow but wrap under image on small screens */
+  min-width: 260px;
+}
+
+/* Make the image LARGE and responsive */
+#question-image {
+  display: block;                  /* ensure visible if your JS toggles it */
+  width: clamp(320px, 48vw, 720px);/* grow with viewport, cap at 720px */
+  height: auto;
+  max-height: 80vh;                /* don’t exceed screen height */
+  object-fit: contain;
+  background: #fff;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Optional utility: make image full-width when needed */
+.img-full {
+  width: 100% !important;
+  max-height: none !important;
+}
+
+/* On very small screens, let the image take full width */
+@media (max-width: 600px) {
+  #question-image {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+/* --- Header with logo --- */
+.site-header {
+  background-color: #0275d8;
+  color: white;
+  padding: 20px;
+  text-align: left; /* align content to the left */
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+.header-text p {
+  margin: 5px 0 0;
+  font-size: 1em;
+  color: #e0e0e0;
+}
